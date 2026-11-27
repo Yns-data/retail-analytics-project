@@ -1,10 +1,11 @@
+import os
 from datetime import datetime
 
 from airflow import DAG
 from airflow.providers.google.cloud.operators.cloud_run import CloudRunExecuteJobOperator
 
-PROJECT_ID = "glossy-metric-481911-c7"
-REGION = "europe-west9"
+PROJECT_ID = os.environ["RETAIL_PROJECT_ID"]
+REGION = os.environ["RETAIL_REGION"]
 
 default_args = {
     "email": ["younesessoualhi@gmail.com"],

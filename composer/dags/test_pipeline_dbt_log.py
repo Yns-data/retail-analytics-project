@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timedelta
 
 from airflow import DAG
@@ -6,8 +7,8 @@ from airflow.providers.google.cloud.operators.cloud_run import CloudRunExecuteJo
 
 from google.cloud import logging
 
-PROJECT_ID = "glossy-metric-481911-c7"
-REGION = "europe-west9"
+PROJECT_ID = os.environ["RETAIL_PROJECT_ID"]
+REGION = os.environ["RETAIL_REGION"]
 
 
 def fetch_dbt_logs(job_name: str, **context):

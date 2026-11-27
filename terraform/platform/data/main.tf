@@ -33,6 +33,14 @@ module "cloud_build" {
   service_account_name = module.iam.service_account_name
 }
 
+module "composer" {
+  source                = "../../modules/composer"
+  project_id            = local.common.project_id
+  region                = local.common.region
+  service_account_email = module.iam.service_account_email
+  dags_path             = "${path.root}/../../../composer/dags"
+}
+
 module "google_storage_buckets" {
   source = "../../modules/google-cloud-storage"
   region              = local.common.region
