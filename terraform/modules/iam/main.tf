@@ -11,6 +11,8 @@ resource "google_project_iam_member" "full_access_roles" {
     # BigQuery
     "roles/bigquery.admin",
 
+    "roles/secretmanager.secretAccessor",
+
     # Dataflow
     "roles/dataflow.admin",
 
@@ -42,6 +44,7 @@ resource "google_project_iam_member" "full_access_roles" {
     "roles/composer.worker",
     "roles/composer.user",
     "roles/composer.environmentAndStorageObjectAdmin",
+    
 
     # Composer dépendances fréquentes
     "roles/container.admin",        # GKE utilisé par Composer

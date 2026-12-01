@@ -66,7 +66,7 @@ variable "env_version_secret_name" {
 
 variable "version_secret" {
   type = string
-  default = "first"
+  default = "latest"
 
 }
 

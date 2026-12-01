@@ -18,6 +18,9 @@ module "cloud_run_data_source_api_service" {
   project_id          = local.common.project_id
   region              = local.common.region
   service_account = data.terraform_remote_state.data_platform.outputs.service_account_email
-  image_data_source = "${var.region}-docker.pkg.dev/${var.project_id}/${var.repo_name}/${var.data_source_api}:${var.data_source_api_image_tag}"
+  secret_name    = var.secret_name
+  version_secret = var.version_secret
+  image_data_source ="${var.region}-docker.pkg.dev/${var.project_id}/${var.repo_name}/${var.data_source_api}:${var.data_source_api_image_tag}"
 }
+
 

@@ -39,6 +39,7 @@ module "composer" {
   region                = local.common.region
   service_account_email = module.iam.service_account_email
   dags_path             = "${path.root}/../../../composer/dags"
+  depends_on = [module.iam]
 }
 
 module "google_storage_buckets" {
