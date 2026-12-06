@@ -23,3 +23,4 @@ COPY dbt ./dbt
 WORKDIR /app/dbt
 
 # CMD ["dbt", "run", "--select", "staging"]
+#
