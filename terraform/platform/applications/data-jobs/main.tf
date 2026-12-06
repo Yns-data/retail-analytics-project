@@ -57,7 +57,7 @@ module "cloud_run_job_data_processing" {
 
       }
       scheduler = {
-        enabled = false
+        enabled = true
         schedule = var.scheduler_cron_for_population_job
       }
 
